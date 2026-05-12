@@ -20,8 +20,14 @@ const userschema = new mongoose.schema({
         enum:["true","false"],
         default:"false"
     },
-    otp_code:{type:String},
-    otp_expires_at:{type:Date}
+    otp_code:{
+        type:String,
+        default:null
+    },
+    otp_expires_at:{
+        type:Date,
+        default:null
+    }
 })
 
 
