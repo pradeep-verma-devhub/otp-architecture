@@ -1,15 +1,23 @@
 const mongoose = require("mongoose");
 
-const tempuserschema = new mongoose.schema({
+const tempuserschema = new mongoose.Schema({
+  username: {
+    type: String,
+    required: true,
+    unique: true,
+  },
   email: {
     type: String,
     required: true,
     unique: true,
   },
-  isverified: {
+  password: {
     type: String,
-    enum: ["true", "false"],
-    default: "false",
+    required: true,
+  },
+  isVerified: {
+    type: Boolean,
+    default: false,
   },
   otp_code: {
     type: String,
